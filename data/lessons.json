@@ -1,0 +1,185 @@
+{
+  "site": {
+    "title": "Midjourney Reference Systems Playbook",
+    "tagline": "Prompt -> Reference -> Result",
+    "coreLine": "Image reference helps what it is. SREF helps how it looks. Moodboard helps the collection feel consistent.",
+    "logo": "/assets/logo/designs-direct-sail-logo.png",
+    "exclude": [
+      "watercolor"
+    ]
+  },
+  "promptFormula": "A [subject] in/with [environment], featuring [key details], made in [medium/style], illuminated by [lighting], using [color palette], composed as [composition/camera view], with [mood/texture] --ar [ratio]",
+  "lessons": [
+    {
+      "id": "painting",
+      "title": "Painting",
+      "subtitle": "Vintage Floral Still Life",
+      "modelNote": "Use V7 as the familiar baseline, then intentionally test V8.1 when you want stronger art quality and reference control.",
+      "teachingGoal": "Painting prompts need color, brushwork, light, surface texture, and emotional palette. Generic words like beautiful or high quality do almost nothing.",
+      "prompts": {
+        "minimal": "a painting of a floral still life --ar 4:5",
+        "better": "a painting of a soft vintage floral still life, garden roses and ranunculus arranged in a ceramic vase, warm neutral background, romantic traditional home decor style --ar 4:5",
+        "structured": "a painting of a vintage floral still life, garden roses, ranunculus, and soft greenery arranged in an aged cream ceramic vase, placed against a warm neutral background, expressive brushwork, layered oil paint texture, soft diffused window light, romantic traditional home decor aesthetic, muted blush, butter yellow, sage green, ivory, and warm taupe palette --ar 4:5"
+      },
+      "formulaCoverage": {
+        "minimal": ["subject", "ratio"],
+        "better": ["subject", "environment", "details", "medium", "mood", "ratio"],
+        "structured": ["subject", "environment", "details", "medium", "lighting", "palette", "composition", "mood", "ratio"]
+      },
+      "outputs": [
+        {
+          "id": "prompt-only",
+          "label": "Prompt Only",
+          "image": "/assets/painting/prompt_only_v81.png",
+          "comparisonImage": "/assets/painting/prompt_only_v7.png",
+          "explanation": "Baseline. Shows what the structured text direction can do without visual references. Compare V7 and V8.1 to see how the model changes the starting point."
+        },
+        {
+          "id": "image-ref",
+          "label": "Image Reference",
+          "image": "/assets/painting/image_ref_v81.png",
+          "comparisonImage": "/assets/painting/image_ref_v7.png",
+          "explanation": "Image reference usually pulls subject, layout, composition, or color closer to the uploaded image."
+        },
+        {
+          "id": "sref",
+          "label": "SREF / Style Reference",
+          "image": "/assets/painting/sref_v81.png",
+          "comparisonImage": "/assets/painting/sref_v7.png",
+          "explanation": "SREF changes how the result looks: brushwork, lighting, palette, surface texture, and finish."
+        },
+        {
+          "id": "moodboard",
+          "label": "Moodboard",
+          "image": "/assets/painting/moodboard_v81.png",
+          "comparisonImage": "/assets/painting/moodboard_v7.png",
+          "explanation": "Moodboards are best for collection-level taste direction so different outputs feel related."
+        }
+      ],
+      "moodboard": {
+        "image": "/assets/painting/moodboard.png",
+        "sourceFolder": "/assets/painting/moodboard_sources/"
+      },
+      "whatToNotice": [
+        "Does the structured prompt create a more sellable palette?",
+        "Did brushwork and paint texture improve?",
+        "Did the background become quieter and more usable for wall art?",
+        "Does the subject feel more intentional instead of generic?"
+      ]
+    },
+    {
+      "id": "drawing",
+      "title": "Drawing",
+      "subtitle": "European Architectural Sketch",
+      "modelNote": "Use V8.1 for the main test, then compare technique language against the reference systems.",
+      "teachingGoal": "Drawing prompts need technique language. Name the linework, shading, paper tone, and detail hierarchy or Midjourney will decide for you.",
+      "prompts": {
+        "minimal": "a drawing of a European street scene --ar 4:5",
+        "better": "a detailed drawing of a charming European street scene, old stone buildings, cafe awnings, narrow walkway, elegant vintage travel sketch style --ar 4:5",
+        "structured": "a detailed ink and graphite drawing of a charming European street scene, old stone buildings with shuttered windows, small cafe awnings, flower boxes, narrow cobblestone walkway, refined vintage travel sketch style, delicate linework, cross-hatching, soft smudged shadows, architectural detail, quiet romantic mood, warm ivory paper tone --ar 4:5"
+      },
+      "formulaCoverage": {
+        "minimal": ["subject"],
+        "better": ["subject", "environment", "details", "medium", "mood"],
+        "structured": ["subject", "environment", "details", "medium", "lighting", "palette", "composition", "mood", "ratio"]
+      },
+      "outputs": [
+        {
+          "id": "prompt-only",
+          "label": "Prompt Only",
+          "image": "/assets/drawing/prompt_only_v81.png",
+          "explanation": "Baseline. Shows what technique-rich text can do by itself."
+        },
+        {
+          "id": "image-ref",
+          "label": "Image Reference",
+          "image": "/assets/drawing/image_ref_v81.png",
+          "explanation": "Image reference can steer subject structure, street layout, and composition."
+        },
+        {
+          "id": "sref",
+          "label": "SREF / Style Reference",
+          "image": "/assets/drawing/sref_v81.png",
+          "explanation": "SREF can steer paper tone, line quality, shading style, and the traditional sketch feel."
+        },
+        {
+          "id": "moodboard",
+          "label": "Moodboard",
+          "image": "/assets/drawing/moodboard_v81.png",
+          "explanation": "Moodboard can make the whole drawing lane feel like a collection rather than one-off experiments."
+        }
+      ],
+      "moodboard": {
+        "image": "/assets/drawing/moodboard.png",
+        "sourceFolder": "/assets/drawing/moodboard_sources/"
+      },
+      "whatToNotice": [
+        "Does the structured version show clearer linework?",
+        "Did cross-hatching and smudged shadows change the look?",
+        "Is the street scene less generic?",
+        "Does the paper tone make the result feel more print-ready?"
+      ]
+    },
+    {
+      "id": "photo",
+      "title": "Photo",
+      "subtitle": "Vintage Editorial Cafe Photograph",
+      "modelNote": "Use V8/V8.1 as the photo lane because photo prompting benefits from specific era, lens, wardrobe, light, and realism direction.",
+      "teachingGoal": "Photo prompts need era, wardrobe, setting, lighting, lens language, film quality, and realism. Camera and lighting terms make the target clearer.",
+      "prompts": {
+        "minimal": "a vintage photograph of a woman at a cafe --ar 4:5",
+        "better": "a vintage photograph of a stylish woman sitting outside a European cafe, wearing classic tailored clothing, soft afternoon light, nostalgic editorial mood --ar 4:5",
+        "structured": "a vintage editorial photograph of a stylish woman sitting outside a small European cafe, wearing a tailored wool coat, silk scarf, leather gloves, and low heels, small round cafe table with coffee and a book, softly blurred street behind her, natural afternoon light, subtle film grain, elegant nostalgic mood, 1960s fashion photography influence, warm ivory, espresso brown, camel, black, and muted burgundy palette, 50mm lens, shallow depth of field --ar 4:5"
+      },
+      "formulaCoverage": {
+        "minimal": ["subject", "environment"],
+        "better": ["subject", "environment", "details", "lighting", "mood"],
+        "structured": ["subject", "environment", "details", "medium", "lighting", "palette", "composition", "mood", "ratio"]
+      },
+      "outputs": [
+        {
+          "id": "prompt-only",
+          "label": "Prompt Only",
+          "image": "/assets/photo/prompt_only_v8.1.png",
+          "imageV8": "/assets/photo/prompt_only_v8.png",
+          "imageV7": "/assets/photo/prompt_only_v7.png",
+          "explanation": "Baseline. Shows whether the text alone creates a clear editorial photo direction."
+        },
+        {
+          "id": "image-ref",
+          "label": "Image Reference",
+          "image": "/assets/photo/image_ref_v81.png",
+          "imageV8": "/assets/photo/image_ref_v81.png",
+          "imageV7": "/assets/photo/image_ref_v7.png",
+          "explanation": "Image reference can pull pose, wardrobe direction, cafe layout, or overall composition."
+        },
+        {
+          "id": "sref",
+          "label": "SREF / Style Reference",
+          "image": "/assets/photo/sref_v81.png",
+          "imageV8": "/assets/photo/sref_v8.png",
+          "imageV7": "/assets/photo/sref_v7.png",
+          "explanation": "SREF can steer film grain, lighting, color grade, editorial finish, and nostalgia."
+        },
+        {
+          "id": "moodboard",
+          "label": "Moodboard",
+          "image": "/assets/photo/moodboard_v81.png",
+          "imageV8": "/assets/photo/moodboard_v8.png",
+          "imageV7": "/assets/photo/moodboard_v7.png",
+          "explanation": "Moodboard can keep the photo lane consistent across many editorial subjects."
+        }
+      ],
+      "moodboard": {
+        "image": "/assets/photo/moodboard.png",
+        "sourceFolder": "/assets/photo/moodboard_sources/"
+      },
+      "whatToNotice": [
+        "Does the structured prompt look more like an intentional editorial photo?",
+        "Did the lens and depth-of-field language improve realism?",
+        "Did the wardrobe create a clearer era?",
+        "Does the palette feel usable for a trend or collection board?"
+      ]
+    }
+  ]
+}

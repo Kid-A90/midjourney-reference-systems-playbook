@@ -1,0 +1,17 @@
+{
+  "name": "midjourney-reference-systems-playbook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tw": "node node_modules/@tailwindcss/cli/dist/index.mjs -i src/input.css -o src/styles.css",
+    "tw:watch": "node node_modules/@tailwindcss/cli/dist/index.mjs -i src/input.css -o src/styles.css --watch",
+    "dev": "node scripts/dev-server.mjs",
+    "build": "node node_modules/@tailwindcss/cli/dist/index.mjs -i src/input.css -o src/styles.css && node scripts/build-static.mjs",
+    "preview": "node scripts/dev-server.mjs dist 4173"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.0",
+    "tailwindcss": "^4.3.0"
+  }
+}

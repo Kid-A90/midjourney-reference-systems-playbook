@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npx tailwindcss *)",
+      "Bash(npx @tailwindcss/cli --version)",
+      "Bash(node_modules/.bin/tailwindcss --version)",
+      "Bash(node *)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:5173/src/styles.css)",
+      "Bash(curl -s http://localhost:5173/src/main.js)",
+      "Bash(netstat -ano)",
+      "Bash(taskkill *)",
+      "PowerShell(Stop-Process *)",
+      "Bash(curl -s http://localhost:5173/)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git fetch *)",
+      "Bash(git rm *)",
+      "Bash(Remove-Item -Recurse -Force .git)"
+    ]
+  }
+}

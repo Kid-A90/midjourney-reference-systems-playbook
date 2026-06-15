@@ -1,0 +1,21 @@
+Build the Midjourney Reference Systems Playbook website from this repo.
+
+Read `AGENTS.md`, `CODEX_BUILD_BRIEF.md`, and `data/lessons.json` first.
+
+Create a clean static website, preferably with Vite + React, that uses the provided assets and data. The site should have:
+
+- Left sidebar navigation with the provided logo in the top-left.
+- Pages/sections: Start Here, Prompt Formula, Painting, Drawing, Photo, Reference Systems, Training Script, Asset Library.
+- Lesson pages with minimal/better/structured prompts.
+- Reference tabs in each lesson: Prompt Only, Image Reference, SREF, Moodboard.
+- Copy prompt buttons.
+- Moodboard source gallery/drawer.
+- Responsive layout.
+- Beginner-friendly language.
+
+Do not include watercolor. Do not add upload tools, tile checkers, accounts, or advanced dashboard features.
+
+Use this line throughout the site:
+"Image reference helps what it is. SREF helps how it looks. Moodboard helps the collection feel consistent."
+
+After building, run the app locally, check all image paths and interactions, fix anything broken, and summarize what was built.
