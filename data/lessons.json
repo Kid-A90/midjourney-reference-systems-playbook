@@ -14,7 +14,7 @@
       "id": "painting",
       "title": "Painting",
       "subtitle": "Vintage Floral Still Life",
-      "modelNote": "Use V7 as the familiar baseline, then intentionally test V8.1 when you want stronger art quality and reference control.",
+      "modelNote": "Use V7 as the familiar baseline, keep the existing V8.1 output as a controlled reference, then rerun the same prompt in V8.2 for the current model comparison.",
       "teachingGoal": "Painting prompts need color, brushwork, light, surface texture, and emotional palette. Generic words like beautiful or high quality do almost nothing.",
       "prompts": {
         "minimal": "a painting of a floral still life --ar 4:5",
@@ -71,7 +71,7 @@
       "id": "drawing",
       "title": "Drawing",
       "subtitle": "European Architectural Sketch",
-      "modelNote": "Use V8.1 for the main test, then compare technique language against the reference systems.",
+      "modelNote": "Use the existing V8.1 output as the lesson baseline, then rerun the structured prompt in V8.2 with the same references and settings.",
       "teachingGoal": "Drawing prompts need technique language. Name the linework, shading, paper tone, and detail hierarchy or Midjourney will decide for you.",
       "prompts": {
         "minimal": "a drawing of a European street scene --ar 4:5",
@@ -124,7 +124,7 @@
       "id": "photo",
       "title": "Photo",
       "subtitle": "Vintage Editorial Cafe Photograph",
-      "modelNote": "Use V8/V8.1 as the photo lane because photo prompting benefits from specific era, lens, wardrobe, light, and realism direction.",
+      "modelNote": "Use the existing V8.1 output as the controlled photo baseline, then test the same era, lens, wardrobe, light, and realism direction in V8.2.",
       "teachingGoal": "Photo prompts need era, wardrobe, setting, lighting, lens language, film quality, and realism. Camera and lighting terms make the target clearer.",
       "prompts": {
         "minimal": "a vintage photograph of a woman at a cafe --ar 4:5",
@@ -141,7 +141,6 @@
           "id": "prompt-only",
           "label": "Prompt Only",
           "image": "/assets/photo/prompt_only_v8.1.png",
-          "imageV8": "/assets/photo/prompt_only_v8.png",
           "imageV7": "/assets/photo/prompt_only_v7.png",
           "explanation": "Baseline. Shows whether the text alone creates a clear editorial photo direction."
         },
@@ -149,7 +148,6 @@
           "id": "image-ref",
           "label": "Image Reference",
           "image": "/assets/photo/image_ref_v81.png",
-          "imageV8": "/assets/photo/image_ref_v81.png",
           "imageV7": "/assets/photo/image_ref_v7.png",
           "explanation": "Image reference can pull pose, wardrobe direction, cafe layout, or overall composition."
         },
@@ -157,7 +155,6 @@
           "id": "sref",
           "label": "SREF / Style Reference",
           "image": "/assets/photo/sref_v81.png",
-          "imageV8": "/assets/photo/sref_v8.png",
           "imageV7": "/assets/photo/sref_v7.png",
           "explanation": "SREF can steer film grain, lighting, color grade, editorial finish, and nostalgia."
         },
@@ -165,7 +162,6 @@
           "id": "moodboard",
           "label": "Moodboard",
           "image": "/assets/photo/moodboard_v81.png",
-          "imageV8": "/assets/photo/moodboard_v8.png",
           "imageV7": "/assets/photo/moodboard_v7.png",
           "explanation": "Moodboard can keep the photo lane consistent across many editorial subjects."
         }

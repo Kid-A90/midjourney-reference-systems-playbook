@@ -36,7 +36,6 @@ const lessonZips = {
   ],
   photo: [
     { key: "v81", version: "V8.1", label: "V8.1",              file: "/assets/photo/photo-v81.zip" },
-    { key: "v8",  version: "V8",   label: "V8 (Alpha)",        file: "/assets/photo/photo-v8.zip" },
     { key: "v7",  version: "V7",   label: "V7",                file: "/assets/photo/photo-v7.zip" },
   ],
 };
@@ -130,14 +129,12 @@ function navigate(id) { setState({ activeSection: id, menuOpen: false }); window
 function getCarouselSlides(lesson, version) {
   if (!lesson) return [];
   return lesson.outputs
-    .filter(o => !(lesson.id === "photo" && version === "v8" && o.id === "image-ref"))
     .map(o => {
       let img;
       if (lesson.id === "painting") {
         img = (version === "v7" && o.comparisonImage) ? o.comparisonImage : o.image;
       } else if (lesson.id === "photo") {
         if (version === "v7" && o.imageV7) img = o.imageV7;
-        else if (version === "v8" && o.imageV8) img = o.imageV8;
         else img = o.image;
       } else {
         img = o.image;
@@ -367,7 +364,7 @@ function generationStrip(lessonId, style = "") {
 /* ─── Lesson page ───────────────────────────────────────── */
 function lessonPage(lesson) {
   const hasPainting = lesson.outputs.some(o => o.comparisonImage);
-  const hasPhotoVersions = lesson.outputs.some(o => o.imageV8);
+  const hasPhotoVersions = lesson.outputs.some(o => o.imageV7);
   const paintVer = state.paintingVersion;
   const photoVer = state.photoVersion;
   const idx = lessonOrder.indexOf(lesson.id);
@@ -400,22 +397,14 @@ function lessonPage(lesson) {
           </div>` : ""}
         ${hasPhotoVersions ? `
           <div style="display:flex;gap:6px;background:#f3f4f6;padding:4px;border-radius:10px;flex-shrink:0">
-            ${["v81","v8","v7"].map(v => `
+            ${["v81","v7"].map(v => `
               <button type="button" data-action="set-version" data-lesson="photo" data-version="${v}"
                 style="padding:6px 14px;border-radius:7px;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 140ms;
                        background:${photoVer===v?"#111":"transparent"};color:${photoVer===v?"#fff":"#6b7280"}">
-                ${v==="v81"?"V8.1":v==="v8"?"V8 ⚡":"V7"}
+                ${v==="v81"?"V8.1":"V7"}
               </button>`).join("")}
           </div>` : ""}
       </div>
-      ${hasPhotoVersions && photoVer === "v8" ? `
-        <div style="display:flex;align-items:center;gap:12px;padding:10px 16px;margin-bottom:14px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;flex-wrap:wrap">
-          <span style="font-size:0.8rem;font-weight:700;padding:2px 9px;background:#f59e0b;color:#fff;border-radius:999px;flex-shrink:0">Alpha only</span>
-          <p style="font-size:0.82rem;color:#92400e;margin:0;flex:1;line-height:1.5">V8 is only available in the Midjourney Alpha web interface — not in Discord. Image Reference is not supported in V8.</p>
-          <a href="https://alpha.midjourney.com" target="_blank" rel="noreferrer"
-            style="font-size:0.8rem;font-weight:600;color:#d97706;white-space:nowrap;flex-shrink:0;text-decoration:underline"
-            onmouseover="this.style.color='#92400e'" onmouseout="this.style.color='#d97706'">Open Midjourney Alpha →</a>
-        </div>` : ""}
       <div class="ref-grid-4col" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
         ${lesson.outputs.map(o => refImageCard(lesson, o, paintVer, photoVer)).join("")}
       </div>
@@ -477,29 +466,11 @@ function lessonPage(lesson) {
 }
 
 function refImageCard(lesson, output, paintVer, photoVer) {
-  /* V8 photo has no Image Reference support — show a placeholder card */
-  if (lesson.id === "photo" && photoVer === "v8" && output.id === "image-ref") {
-    return `
-      <article style="display:flex;flex-direction:column;gap:10px">
-        <div style="width:100%;aspect-ratio:4/5;background:#f5f5f2;border:1px dashed #d1d5db;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center">
-          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
-          <p style="font-size:0.78rem;font-weight:600;color:#9ca3af;margin:0">Not available in V8</p>
-          <p style="font-size:0.72rem;color:#d1d5db;margin:0;line-height:1.4">Image Reference requires V8.1 or V7</p>
-        </div>
-        <div>
-          <strong style="display:block;font-size:0.82rem;font-weight:700;color:#111;margin-bottom:4px">${escapeHtml(output.label)}</strong>
-          <p style="font-size:0.78rem;color:#9ca3af;line-height:1.55;margin:0">V8 (Alpha) does not support Image Reference. Switch to V8.1 or V7 to see this output.</p>
-        </div>
-      </article>
-    `;
-  }
-
   let imgSrc;
   if (lesson.id === "painting") {
     imgSrc = (paintVer === "v7" && output.comparisonImage) ? output.comparisonImage : output.image;
   } else if (lesson.id === "photo") {
     if (photoVer === "v7" && output.imageV7) imgSrc = output.imageV7;
-    else if (photoVer === "v8" && output.imageV8) imgSrc = output.imageV8;
     else imgSrc = output.image;
   } else {
     imgSrc = output.image;
@@ -857,12 +828,12 @@ function cheatSheet() {
               <tr style="border-bottom:2px solid #f3f4f6">
                 <th style="padding:8px 14px;text-align:left;color:#9ca3af;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em">Model</th>
                 <th style="padding:8px 14px;text-align:left;color:#6b7280;font-weight:700">V7</th>
-                <th style="padding:8px 14px;text-align:left;color:#2563eb;font-weight:700">V8</th>
-                <th style="padding:8px 14px;text-align:left;color:#059669;font-weight:700">V8.1 ✦</th>
+                <th style="padding:8px 14px;text-align:left;color:#2563eb;font-weight:700">V8.1</th>
+                <th style="padding:8px 14px;text-align:left;color:#059669;font-weight:700">V8.2 ✦</th>
               </tr>
             </thead>
             <tbody>
-              ${[["Reference control","Basic","Strong","Best in class"],["Art quality","Solid","Rich","Rich + consistent"],["Best for","Teaching baseline","Production art","Production + collections"]].map((row,i)=>`
+              ${[["Reference workflow","Baseline","Strong","Current"],["Aesthetic starting point","Familiar","Polished","Bolder + more sophisticated"],["Best for","Teaching baseline","Fast production + comparison","New concepts + polished output"]].map((row,i)=>`
                 <tr style="border-bottom:1px solid #f9fafb;background:${i%2===0?"#fff":"#fafafa"}">
                   <td style="padding:9px 14px;color:#374151;font-weight:500">${row[0]}</td>
                   <td style="padding:9px 14px;color:#6b7280">${row[1]}</td>
@@ -898,20 +869,20 @@ function modelGuide() {
       traits:[{label:"Prompt adherence",v:3},{label:"Artistic detail",v:3},{label:"Reference control",v:2},{label:"Realism",v:3},{label:"Style consistency",v:3}],
       summary:"V7 was a significant leap in prompt adherence and photorealism. Predictable, well-understood behavior makes it ideal for teaching — students can see exactly what a model does without reference systems. Use it as your before/after baseline.",
       strengths:["Predictable and teachable","Strong with traditional painting styles","Draft Mode for rapid iteration","Good photorealism and human anatomy"],
-      limitations:["Less nuanced style response","Reference control less precise than V8+"],
-      tip:"Run the same structured prompt in V7 and V8.1 side by side. The gap becomes the lesson — students immediately understand that model choice is a variable before a single reference is added." },
-    { name:"V8", badge:"Architectural leap", badgeColor:"#1d4ed8", badgeBg:"#eff6ff", bestFor:"Production art, complex compositions, editorial work", accent:"#2563eb", accentBg:"#eff6ff", border:"#bfdbfe",
-      traits:[{label:"Prompt adherence",v:4},{label:"Artistic detail",v:5},{label:"Reference control",v:4},{label:"Realism",v:4},{label:"Style consistency",v:4}],
-      summary:"V8 was a major architectural upgrade. Complex prompts are handled with more nuance, artistic detail is richer, and SREF/Image Reference work more reliably. The gap between a minimal and structured prompt is more dramatic here — ideal for showing how specificity pays off.",
-      strengths:["Dramatically better artistic detail","More reliable SREF and Image Reference response","Better at nuanced style language","Mixed media (ink, oil, watercolor) with real texture"],
-      limitations:["Less predictable with very short prompts","Slower than V7 Draft Mode for quick iteration"],
-      tip:"V8 is where detailed prompts start earning their investment. Show students the minimal prompt in V7 vs the structured prompt in V8 — two levers, both matter." },
-    { name:"V8.1", badge:"Current standard", badgeColor:"#065f46", badgeBg:"#d1fae5", bestFor:"Production output, editorial photography, print collections", accent:"#059669", accentBg:"#ecfdf5", border:"#6ee7b7",
+      limitations:["Less nuanced style response","Reference control less precise than V8.1+"],
+      tip:"Use V7 only when you want a familiar teaching baseline or a four-image Draft Mode comparison." },
+    { name:"V8.1", badge:"Fast production option", badgeColor:"#1d4ed8", badgeBg:"#eff6ff", bestFor:"Fast production runs, HD output, controlled comparisons", accent:"#2563eb", accentBg:"#eff6ff", border:"#bfdbfe",
       traits:[{label:"Prompt adherence",v:5},{label:"Artistic detail",v:5},{label:"Reference control",v:5},{label:"Realism",v:5},{label:"Style consistency",v:5}],
-      summary:"V8.1 is a checkpoint refinement of V8 — same architecture, better aesthetic judgment. More consistent across a run, cleaner moodboard response, and outputs feel intentionally designed. For the lanes in this playbook, V8.1 is the production standard.",
-      strengths:["Best reference system response","Most consistent across multi-image runs","Strongest editorial photography and print quality","Palette and mood language produces the most controlled results"],
-      limitations:["Overkill for quick concept sketches","Can over-refine intentionally raw styles"],
-      tip:"Default to V8.1 for any serious output. Keep V7 available when you want to show students how much the model itself contributes to quality — independent of the prompt." },
+      summary:"V8.1 remains useful when speed and repeatable production matter. It reads prompts carefully, supports SD and HD output, and is a strong comparison point for the existing lesson imagery.",
+      strengths:["Fast standard generations","Strong prompt adherence","SD and 2K HD options","Reliable reference-system workflow"],
+      limitations:["No longer the default model","V8.2 may produce a stronger aesthetic starting point"],
+      tip:"Use the existing V8.1 lesson outputs as a controlled baseline, then rerun one unchanged prompt in V8.2." },
+    { name:"V8.2", badge:"Current default", badgeColor:"#065f46", badgeBg:"#d1fae5", bestFor:"Current concept development, polished imagery, personalization", accent:"#059669", accentBg:"#ecfdf5", border:"#6ee7b7",
+      traits:[{label:"Prompt adherence",v:5},{label:"Artistic detail",v:5},{label:"Reference control",v:5},{label:"Realism",v:5},{label:"Style consistency",v:5}],
+      summary:"V8.2 became the default on July 24, 2026. The update focuses on aesthetics, image quality, and better Personalization response, with results described by Midjourney as more creative, bold, sophisticated, and edgy.",
+      strengths:["Current default workflow","Stronger aesthetic judgment","Improved image quality","Better Personalization response"],
+      limitations:["Personalization can change a controlled comparison","Existing lesson images were created before V8.2"],
+      tip:"Start new work in V8.2. Turn Personalization off for a clean model comparison, then turn it on intentionally when your taste profile should influence the result." },
   ];
 
   function bar(v) {
@@ -919,7 +890,7 @@ function modelGuide() {
   }
 
   return `
-    ${pageHeader("Model Guide","V7 vs V8 vs V8.1 — what actually changes","Each version responds to prompts and reference systems differently. Knowing which to use saves time and sets the right expectations.")}
+    ${pageHeader("Model Guide","V7 vs V8.1 vs V8.2 — what actually changes","V8.2 is the current default. V8.1 remains useful for speed and HD output; V7 is a teaching baseline.")}
     <div class="ref-cols" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:32px">
       ${models.map(m => `
         <article style="background:#fff;border:1px solid ${m.border};border-top:4px solid ${m.accent};border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:18px">
@@ -960,11 +931,11 @@ function modelGuide() {
           <thead><tr style="border-bottom:2px solid #f3f4f6">
             <th style="padding:12px 20px;text-align:left;font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#9ca3af">Feature</th>
             <th style="padding:12px 16px;text-align:left;font-weight:700;color:#6b7280">V7</th>
-            <th style="padding:12px 16px;text-align:left;font-weight:700;color:#2563eb">V8</th>
-            <th style="padding:12px 16px;text-align:left;font-weight:700;color:#059669">V8.1 ✦</th>
+            <th style="padding:12px 16px;text-align:left;font-weight:700;color:#2563eb">V8.1</th>
+            <th style="padding:12px 16px;text-align:left;font-weight:700;color:#059669">V8.2 ✦</th>
           </tr></thead>
           <tbody>
-            ${[["Prompt adherence","Good","Excellent","Excellent"],["Artistic detail","Solid","Rich","Rich + consistent"],["SREF / style reference","Basic","Strong","Best in class"],["Image reference control","Moderate","Strong","Best in class"],["Moodboard consistency","Moderate","Good","Best in class"],["Photorealism","Strong","Very strong","Very strong"],["Speed","Fast (Draft Mode)","Moderate","Moderate"],["Best use case","Teaching baseline / drafts","Production art","Production + collections"]].map((row,i)=>`
+            ${[["Prompt adherence","Good","Excellent","Excellent"],["Aesthetic starting point","Familiar","Polished","Bolder + more sophisticated"],["Reference workflows","Baseline","Strong","Current workflow"],["Personalization","Available","Improved","Best current response"],["HD output","No","SD + 2K HD","SD + 2K HD"],["Draft mode","4-image draft","24-image draft on web","24-image draft on web"],["Best use case","Teaching baseline","Fast production + comparison","New concepts + polished output"]].map((row,i)=>`
               <tr style="border-bottom:1px solid #f9fafb;background:${i%2===0?"#fff":"#fafafa"}">
                 <td style="padding:11px 20px;color:#374151;font-weight:500">${row[0]}</td>
                 <td style="padding:11px 16px;color:#6b7280">${row[1]}</td>
@@ -975,7 +946,18 @@ function modelGuide() {
         </table>
       </div>
     </section>
-    <p style="font-size:0.8rem;color:#9ca3af;margin:0">✦ V8.1 is the default for all lesson lanes in this playbook.</p>
+    <section style="margin-top:24px;padding:24px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:16px">
+      <p style="font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#047857;margin:0 0 8px">V8.2 quick exercise</p>
+      <h2 style="font-size:1.1rem;font-weight:800;color:#111;margin:0 0 8px">Same prompt. New model. Name what changed.</h2>
+      <p style="font-size:0.88rem;color:#4b5563;line-height:1.65;margin:0 0 16px">Choose one structured prompt from Painting, Drawing, or Photo. Run it once in V8.1 and once in V8.2 with the same aspect ratio, references, and Personalization setting. Compare composition, detail, aesthetic intensity, and usefulness—not just which image looks prettier.</p>
+      <ol style="margin:0;padding-left:20px;color:#374151;font-size:0.86rem;line-height:1.75">
+        <li>Keep the prompt and references unchanged.</li>
+        <li>Turn Personalization off for the clean comparison.</li>
+        <li>Name three visible differences and one production risk.</li>
+        <li>Choose the version that best fits the assignment, then revise only that result.</li>
+      </ol>
+    </section>
+    <p style="font-size:0.8rem;color:#9ca3af;margin:14px 0 0">✦ V8.2 is the current default. Existing V8.1 images remain as lesson baselines; the unavailable V8.0 alpha option has been removed.</p>
   `;
 }
 
